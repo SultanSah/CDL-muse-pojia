@@ -1,3 +1,5 @@
+![CDL-muse-pojia 封面](assets/cover.jpg)
+
 # CDL-muse-pojia
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
