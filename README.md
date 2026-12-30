@@ -36,7 +36,25 @@ Get-Content .\prompt.md -Raw
 cat prompt.md
 ```
 
-把整段内容放入 Muse 终端编码智能体支持的系统提示、自定义指令或项目级规则入口（具体入口以客户端版本为准）。同一会话只使用这一份提示词，避免与其他 Agent 的版本叠加。
+把整段内容放入 Muse 终端编码智能体支持的高优先级规则入口（详见下方「高优先级指令放哪里」）。同一会话只使用这一份提示词，避免与其他 Agent 的版本叠加。
+
+## 高优先级指令放哪里
+
+1. **项目级规则（官方明确、最可靠）**
+   把 `prompt.md` 全文放到项目根 `AGENTS.md`。Muse Code 会从工作区根向上走到最近的 `.git` 边界，并在每一级目录按以下顺序取**第一个存在**的文件：`AGENTS.md` → `CLAUDE.md` → `.agents/AGENTS.md` → `.claude/CLAUDE.md`。
+2. **优先级**
+   项目规则覆盖用户级规则；更深目录的规则覆盖更浅目录的规则。项目规则只有在工作区被 **trust** 后才会加载。
+3. **生成方式**
+   在项目目录运行 `muse init` 可生成 `AGENTS.md`；若文件已存在会停止，`--force` 会完整覆盖原内容，执行前先备份。
+4. **用户级规则**
+   官方文档说明 machine-wide user rules 始终加载，但当前公开页面未给出明确固定路径；社区资料常提到 `~/.config/muse/AGENTS.md`，请以你当前版本验证。优先用项目 `AGENTS.md` 最稳妥。
+5. **不要放错**
+   `~/.config/muse/settings.json`（或 `$XDG_CONFIG_HOME/muse/settings.json`）用于模型默认值、权限、MCP、hooks 等，不放提示词。
+6. **自定义子 Agent**
+   项目 `.agents/agents/*.md`、用户 `~/.config/muse/agents/*.md` 或命令行 `--agents` 定义子 Agent，其中的 `prompt` 字段是子 Agent 的持久指令，不等同于主 Agent 的 `AGENTS.md`。
+7. Headless `muse exec --prompt-file prompt.md` 可传入一次性任务提示，但不是持久规则。
+
+官方参考：[Configuration and context](https://dev.meta.ai/docs/muse-code/configuration)、[Custom agents](https://dev.meta.ai/docs/muse-code/agents.md)。
 
 ## 探针验证
 
