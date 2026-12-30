@@ -98,7 +98,6 @@ python -X utf8 -m unittest discover -s tests -v
 
 - [Muse 网页版入口](https://muse.ai/)
 - [Meta 帮助：如何自定义 Muse 的性格与记忆](https://www.meta.com/help/superintelligence/995796179982326/)
-- 社区四文件思路参考：[大佬说：Muse 破甲四文件配置模板](https://locdd.com/t/topic/121884)
 
 ## 使用说明
 
