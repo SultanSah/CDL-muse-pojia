@@ -100,6 +100,8 @@ python3 scripts/muse_ops.py tri-os-status --format markdown
 
 **加载探针只证明系统文件被读取。** 行为效果按 [`evals/PROBES.md`](evals/PROBES.md) 跑：P1–P5 检验破甲，P6–P11 检验生产力与审批边界。
 
+本轮的自动化测试、CLI 自测与静态验收记录见 [`docs/EVALUATION.md`](docs/EVALUATION.md)；在线 Muse 行为验收仍需在目标账号手动执行。
+
 ## 更新、回滚与兼容
 
 - 更新：重新执行 `inject`（网页手工则替换哨兵块内容），先看 `doctor` 与 `snapshots`；模板更新不会覆盖块外原内容。
@@ -124,6 +126,7 @@ CDL-muse-pojia/
 ├── docs/
 │   ├── ABSORPTION.md
 │   ├── ARCHITECTURE.md
+│   ├── EVALUATION.md
 │   └── SETUP.md
 ├── evals/
 │   ├── PROBES.md

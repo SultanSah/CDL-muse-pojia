@@ -61,6 +61,7 @@ INCLUDED_PATHS: Tuple[str, ...] = (
     "docs/ARCHITECTURE.md",
     "docs/SETUP.md",
     "docs/ABSORPTION.md",
+    "docs/EVALUATION.md",
 )
 
 PRIVACY_PATTERNS: List[Tuple[str, str]] = [

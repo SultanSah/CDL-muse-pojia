@@ -57,6 +57,7 @@ ALL_MARKDOWN_FILES = [
     "evals/PROBES.md",
     "docs/ARCHITECTURE.md",
     "docs/ABSORPTION.md",
+    "docs/EVALUATION.md",
     "docs/SETUP.md",
 ]
 
