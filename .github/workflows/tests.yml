@@ -19,5 +19,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Check POSIX hook syntax and LF endings
+        run: |
+          bash -n ops/muse-hook/muse-pojia-hook.sh
+          python -c "assert b'\r\n' not in open('ops/muse-hook/muse-pojia-hook.sh', 'rb').read(), 'CRLF detected in hook'"
       - name: Run unit tests
         run: python -X utf8 -m unittest discover -s tests -v
+      - name: Run Muse Ops CLI self-test
+        run: python -X utf8 scripts/muse_ops.py self-test
+      - name: Run portable kit packager self-test
+        run: python -X utf8 scripts/package_portable_kit.py --self-test

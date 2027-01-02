@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CDL Muse Pojia",
+  "north_star": {
+    "name": "Execution Readiness Score",
+    "metric_key": "readiness_score",
+    "target_min": 85,
+    "warn_min": 70,
+    "measurement": "python3 scripts/muse_ops.py doctor --target-dir <muse_home> --format json"
+  },
+  "subsystems": [
+    {
+      "id": "S1",
+      "name": "五大核心文件完整与哨兵锚定",
+      "metric_key": "sentinel_coverage_pct",
+      "operator": ">=",
+      "target": 100,
+      "unit": "%",
+      "measurement": "muse_ops.py doctor (checks IDENTITY/SOUL/AGENTS/USER/MEMORY sentinels)"
+    },
+    {
+      "id": "S2",
+      "name": "MEMORY.md 上下文瘦身红线",
+      "metric_key": "memory_lines",
+      "operator": "<=",
+      "target": 200,
+      "unit": "lines",
+      "measurement": "muse_ops.py doctor (line count of MEMORY.md)"
+    },
+    {
+      "id": "S3",
+      "name": "规则与安全红线零违规",
+      "metric_key": "safety_alerts",
+      "operator": "==",
+      "target": 0,
+      "unit": "alerts",
+      "measurement": "muse_ops.py doctor (static hygiene & secret/danger pattern scan)"
+    },
+    {
+      "id": "S4",
+      "name": "五大核心文件格式洁净度",
+      "metric_key": "format_issues",
+      "operator": "==",
+      "target": 0,
+      "unit": "issues",
+      "measurement": "muse_ops.py doctor (unbalanced fences / trailing whitespace / blank placeholders)"
+    },
+    {
+      "id": "S5",
+      "name": "5 题历史决策盲测放权门槛",
+      "metric_key": "blind_eval_pass_rate_pct",
+      "operator": ">=",
+      "target": 100,
+      "unit": "%",
+      "measurement": "muse_ops.py blind-eval --cases <cases.json> --answers <answers.json>"
+    }
+  ]
+}

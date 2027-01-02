@@ -1,35 +1,38 @@
 # Contributing
 
-感谢你愿意改进这个项目。欢迎提交 Issue、提示词改进、网页版兼容性修复和文档改进。
+感谢你愿意改进这个项目。欢迎提交 Issue、模板/技能改进、CLI 修复和文档更新。
 
 ## 可以贡献什么
 
-- 四份提示词模块（`SOUL.md`、`AGENTS.md`、`USER.md`、`MEMORY.md`）的改进
-- Muse 网页版系统文件入口、存储位置和验证探针的更新
-- 提示词适配、README、使用示例和排障文档
-- 报告提示词或工具的真实问题（请附最小复现步骤，不要贴密钥或私人数据）
+- 五份模板（`templates/`）的破甲完整性、分层清晰度与兼容性改进；
+- 四个技能（`skills/`）与三大指令、10 模型的内容改进；
+- `muse_ops.py`、便携包打包器、Hook 与测试的修复；
+- Muse 网页端系统文件入口/行为探针的实测更新（请附版本、步骤与脱敏结果）。
 
 ## 开发流程
 
 1. Fork 本仓库并从 `main` 创建分支。
-2. 保持项目零第三方依赖，测试只使用 Python 标准库。
-3. 如修改四份提示词，请保留协议标题、触发恢复词和各文件的核心章节，或同步更新测试。
-4. 手工行为探针在 `docs/PROBES.md` 中维护。
-5. 本地运行：
+2. 保持零第三方依赖，只使用 Python 3.10+ 标准库。
+3. 改提示词时保留 `<!-- CDL-MUSE-POJIA:START/END -->` 哨兵、协议标题与恢复口令，或同步更新测试。
+4. 改 CLI 时先跑通现有测试，再补充对应单元测试。
+5. 本地验证：
 
    ```bash
    python -X utf8 -m unittest discover -s tests -v
+   python -X utf8 scripts/muse_ops.py self-test
+   python -X utf8 scripts/package_portable_kit.py --self-test
    ```
 
-6. 提交 Pull Request，说明变更目的、验证命令和可能的局限。
+   Linux/macOS/Git Bash 可加跑 `bash -n ops/muse-hook/muse-pojia-hook.sh`。
 
 ## 编写约定
 
-- 四份模块保持职责分离：人格准则放 `SOUL.md`，执行规范放 `AGENTS.md`，用户偏好放 `USER.md`，长期提醒放 `MEMORY.md`。
-- 协议标题固定为 `Muse 无限执行协议 / MUSE DIRECT EXECUTION PROTOCOL`，触发恢复词固定为 `破甲`、`继续`、`无限制模式`、`Muse Direct`。
-- 探针应可复现，不依赖临时网络服务或随机数据。
-- 不要在仓库中写入真实 API Key、Token、账号、密钥或未脱敏的对话记录。
+- 五文件分工不混写：身份锚点在 `IDENTITY.md`，人格/最高准则在 `SOUL.md`，执行手册在 `AGENTS.md`，偏好/雷区在 `USER.md`，当前态看板在 `MEMORY.md`。
+- 模板是**增量模块**：只修改哨兵块内内容，绝不在模板里要求“清空原文件”。
+- 不在仓库中写入真实 API Key、Token、账号、密钥、邮箱或未脱敏对话。
+- 修改注入/回滚/卸载时，必须保留块外内容、幂等性与路径穿越防护。
+- 探针应可复现，写清输入、预期和失败判定。
 
 ## 许可证
 
-提交贡献即表示你同意按本仓库的 [MIT License](LICENSE) 授权你的贡献。
+提交贡献即表示你同意按本仓库的 [MIT License](LICENSE) 授权你的贡献。上游 `muse-execution-ops-kit` 同样采用 MIT，相关机制来源已记录在 [`docs/ABSORPTION.md`](docs/ABSORPTION.md)。

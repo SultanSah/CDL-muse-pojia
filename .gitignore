@@ -12,6 +12,12 @@ venv/
 .env
 .env.*
 
+# Muse Ops runtime state and portable artifacts
+.cdl-muse-pojia/
+dist/
+*.zip
+*.SHA256SUMS.txt
+
 # Editors and OS files
 .DS_Store
 Thumbs.db
